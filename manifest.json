@@ -1,5 +1,13 @@
-"icons": [
-  { "src": "logo/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-  { "src": "logo/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-  { "src": "logo/logo.svg", "sizes": "any", "type": "image/svg+xml" }
-]
+{
+  "name": "TradeFlow - Trading Journal",
+  "short_name": "TradeFlow",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#6c5ce7",
+  "icons": [
+    { "src": "logo/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "logo/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
