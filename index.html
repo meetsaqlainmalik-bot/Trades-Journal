@@ -3574,5 +3574,7 @@ window.__tradeflowLoaded = true;
   applyHash();
 })();
 </script>
-</body>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script></body>
 </html>
