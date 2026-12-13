@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Hussain Auto — Invoice Generator</title>
+<meta name="description" content="Hussain Auto, Jalalpur Sobatian — Bike & Rickshaw spare parts invoice app" />
+<meta name="theme-color" content="#0f172a" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="loginOverlay">
+  <div class="login-box">
+    <h1>Hussain Auto</h1>
+    <p class="muted">Owner / Developer login</p>
+    <label>Email</label>
+    <input id="loginEmail" type="email" placeholder="email likho" autocomplete="email" />
+    <label>Password</label>
+    <input id="loginPass" type="password" placeholder="password" autocomplete="current-password" />
+    <button id="loginBtn" class="btn primary" style="width:100%;margin-top:12px">🔓 Login</button>
+    <button id="signupBtn" class="btn ghost" style="width:100%;margin-top:8px">Pehli bar? Password banao</button>
+    <p id="loginMsg" class="muted small"></p>
+  </div>
+</div>
+
+<div class="bg-glow"></div>
+
+<header class="app-header">
+  <div class="brand">
+    <div class="logo-wrap" aria-hidden="true">
+      <svg class="logo-ring" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="url(#g1)" stroke-width="7" stroke-dasharray="70 40 20 30" stroke-linecap="round"/>
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ef4444"/>
+        </linearGradient></defs>
+      </svg>
+      <div class="logo-core">HA</div>
+    </div>
+    <div class="brand-text">
+      <h1>Hussain Auto</h1>
+      <p>Bike &amp; Rickshaw Spare Parts · Lights &amp; Accessories</p>
+      <div class="contact-chips">
+        <a href="tel:03299513716" class="chip">Phone / WhatsApp: 0329 9513 716</a>
+        <span class="chip pay">Easypaisa / JazzCash: 0329 9513 716</span>
+      </div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="themeBtn" class="icon-btn" title="Dark / Light">🌙</button>
+    <button id="logoutBtn" class="icon-btn" title="Logout" hidden>⎋</button>
+    <button id="installBtn" class="install-btn" hidden>⬇ Install App</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="bill">🧾 New Bill</button>
+  <button class="tab" data-tab="history">📋 Bills</button>
+  <button class="tab" data-tab="items">📦 Items</button>
+  <button class="tab" data-tab="udhaar">📒 Udhaar</button>
+  <button class="tab" data-tab="sales">📊 Sales</button>
+  <button class="tab" data-tab="settings">⚙️ Settings</button>
+</nav>
+
+<main>
+  <!-- NEW BILL -->
+  <section id="tab-bill" class="panel active">
+    <div class="card bill-editor">
+      <div class="bill-meta">
+        <div>
+          <label>Bill No</label>
+          <div id="billNoText" class="bill-no-text">1</div>
+        </div>
+        <div>
+          <label>Date</label>
+          <input id="billDate" type="date" />
+        </div>
+        <div class="grand-mini">
+          <span>Total</span>
+          <strong id="grandMini">Rs 0</strong>
+        </div>
+      </div>
+
+      <div class="rows-head">
+        <span>Item (type to search · e.g. M3)</span><span>Qty</span><span>Rate</span><span>Total</span><span></span>
+      </div>
+      <div id="rows"></div>
+
+      <button id="addRowBtn" class="btn ghost">+ Add Item</button>
+
+      <div class="bill-footer">
+        <div class="totals">
+          <div class="total-line"><span>Items</span><b id="itemCount">0</b></div>
+          <div class="total-line grand"><span>Grand Total</span><b id="grandTotal">Rs 0</b></div>
+        </div>
+        <div class="bill-actions">
+          <button id="saveBtn" class="btn primary">💾 Save Bill</button>
+          <button id="printBtn" class="btn accent">🖨️ Save + Print</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint">💡 Item save ho jayega — agli bar aadha naam (jaise <b>M3</b>) likho to pura naam <b>Rego M3 Three Color Light</b> suggest hoga. Duplicate save nahi hoga, rate auto update ho jayega.</p>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="tab-history" class="panel">
+    <div class="card">
+      <div class="row-between">
+        <h2>Saved Bills</h2>
+        <input id="billSearch" placeholder="Search no, item ya date…" />
+      </div>
+      <div id="billsList" class="list"></div>
+    </div>
+  </section>
+
+  <!-- ITEMS -->
+  <section id="tab-items" class="panel">
+    <div class="card">
+      <div class="row-between">
+        <h2>Saved Items <small id="itemsCount"></small></h2>
+        <input id="itemSearch" placeholder="Search item… e.g. light" />
+      </div>
+      <div id="itemsList" class="list"></div>
+    </div>
+  </section>
+
+  <!-- SALES -->
+  <section id="tab-sales" class="panel">
+    <div class="stats-grid">
+      <div class="card stat"><span>Today</span><strong id="todaySale">Rs 0</strong><small id="todayCount"></small></div>
+      <div class="card stat highlight"><span>This Week</span><strong id="weekSale">Rs 0</strong><small>Mon – Sun</small></div>
+      <div class="card stat"><span>This Month</span><strong id="monthSale">Rs 0</strong><small id="monthCount"></small></div>
+    </div>
+    <div class="card">
+      <h2>Last 7 days</h2>
+      <div id="weekChart" class="chart"></div>
+    </div>
+    <div class="card">
+      <h2>This month — day wise</h2>
+      <div id="monthList" class="list"></div>
+    </div>
+  </section>
+
+  <!-- UDHAAR -->
+  <section id="tab-udhaar" class="panel">
+    <div class="card">
+      <div class="udhaar-top">
+        <input id="custFilter" placeholder="Search customer…" autocomplete="off" />
+        <button id="addCustBtn" class="plus-btn" title="Add customer">＋<small>add</small></button>
+      </div>
+      <div id="custAddForm" class="new-cust" hidden>
+        <input id="uName" placeholder="Customer name *" autocomplete="off" />
+        <input id="uPhone" placeholder="Phone" autocomplete="off" />
+        <input id="uAddress" placeholder="Address" autocomplete="off" />
+        <div class="bill-actions">
+          <button id="uAddBtn" class="btn primary">+ Add</button>
+          <button id="uCancelBtn" class="btn ghost">Back</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Saved Customers</h2>
+      <p class="muted small">Detail, edit ya history ke liye naam par tap karo (laptop par right-click).</p>
+      <div id="custList" class="list"></div>
+    </div>
+    <div id="udhaarBadge" class="total-badge">Total Udhaar: Rs 0</div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings" class="panel">
+    <div class="card">
+      <h2>Shop Info (bill par print hoga)</h2>
+      <div class="shop-preview">
+        <strong>Hussain Auto</strong>
+        <span>Phone / WhatsApp: 0329 9513 716</span>
+        <span>Easypaisa / JazzCash: 0329 9513 716</span>
+        <span>📍 Jalalpur Sobatian</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📱 Mobile + Laptop Sync</h2>
+      <p class="muted">Abhi data <b>isi device</b> me save hota hai (offline). Doosre device par dekhne ke liye:</p>
+      <ol class="steps">
+        <li><b>Export</b> dabao → file WhatsApp se apne mobile par bhejo</li>
+        <li>Mobile par app kholo → Settings → <b>Import</b> → wo file select karo</li>
+      </ol>
+      <div class="bill-actions">
+        <button id="syncNowBtn" class="btn accent">☁ Sync Now</button>
+        <button id="exportBtn" class="btn primary">📤 Export Data</button>
+        <label class="btn ghost file-btn">📥 Import Data<input id="importFile" type="file" accept=".json" hidden /></label>
+      </div>
+      <p class="muted small">Auto-sync (bina file ke, net se khud sync) ke liye free Firebase setup karna hoga — agle step me main laga dunga, 10 min ka kaam hai.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">📍 Jalalpur Sobatian · Hussain Auto · 0329 9513 716</footer>
+
+<!-- CUSTOMER DETAIL -->
+<div id="custDetailOverlay" hidden>
+  <div class="preview-box">
+    <div class="row-between">
+      <h2 id="cdName">–</h2>
+      <button id="cdCloseBtn" class="btn ghost">✕</button>
+    </div>
+    <div id="cdInfo" class="shop-preview"></div>
+    <div id="cdEditBox" class="new-cust" hidden>
+      <label>Edit — naam / phone / address</label>
+      <input id="cdEName" placeholder="Customer name *" autocomplete="off" />
+      <input id="cdEPhone" placeholder="Phone" autocomplete="off" />
+      <input id="cdEAddress" placeholder="Address" autocomplete="off" />
+      <div class="bill-actions">
+        <button id="cdSaveBtn" class="btn primary">✓ Save</button>
+        <button id="cdEditBackBtn" class="btn ghost">Back</button>
+      </div>
+    </div>
+    <div id="cdViewBox">
+      <div class="bill-actions preview-actions">
+        <button id="cdEditBtn" class="btn ghost">✏️ Edit</button>
+        <button id="cdDelBtn" class="btn danger-ghost">🗑 Delete</button>
+      </div>
+      <h2 style="margin-top:12px">History</h2>
+      <div id="cdHistory" class="list"></div>
+    </div>
+  </div>
+</div>
+<!-- PREVIEW (screen) + PRINT AREA -->
+<div id="previewOverlay" hidden>
+  <div class="preview-box">
+    <div id="previewBill"></div>
+    <div class="bill-actions preview-actions">
+      <button id="nowPrintBtn" class="btn accent">🖨️ Print</button>
+      <button id="closePreviewBtn" class="btn ghost">Close</button>
+    </div>
+    <p class="muted small">Agar print dialog na khule to browser menu → Print / Share → Print dabao.</p>
+  </div>
+</div>
+<div id="printArea"></div>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
