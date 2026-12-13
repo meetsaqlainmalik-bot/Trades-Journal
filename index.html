@@ -1,6 +1,6 @@
-﻿<!DOCTYPE html>
-<html lang="en">
-<head> <link rel="manifest" href="manifest.json">
+<!DOCTYPE html>
+<html lang="en" class="auth-locked">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#6c5ce7">
@@ -8,9 +8,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TradeFlow">
-<title>TradeFlow — Trading Journal</title>
+<title>TradeFlow   Trading Journal</title>
 <link rel="icon" type="image/svg+xml" href="logo/logo.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="logo/apple-touch-icon.png"><link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="logo/apple-touch-icon.png">
 <script>
   try{
     document.documentElement.setAttribute('data-theme', localStorage.getItem('tradeflow_theme') || 'light');
@@ -1239,7 +1239,7 @@
     <p class="auth-sub" id="authSub">Sign in with your Google account to keep every trade safe and available on all your devices.</p>
     <div class="auth-loading" id="authLoading">
       <span class="spinner"></span>
-      <span>Checking your session…</span>
+      <span>Checking your session </span>
     </div>
     <div class="auth-actions hide" id="authActions">
       <button type="button" class="auth-btn google-btn" id="googleSignIn">
@@ -1438,7 +1438,7 @@
           <button class="cal-arrow" id="calPrev" title="Previous month" aria-label="Previous month">
             <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
-          <div class="cal-month" id="calMonth">—</div>
+          <div class="cal-month" id="calMonth"> </div>
           <button class="cal-arrow" id="calNext" title="Next month" aria-label="Next month">
             <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
           </button>
@@ -1458,7 +1458,7 @@
     <div class="section-head">
       <span class="eyebrow"><span class="dot"></span> New Entry</span>
       <h2>Log a trade</h2>
-      <p>Capture the essentials — your chart, setup, risk and how you felt. Keep it simple and consistent.</p>
+      <p>Capture the essentials   your chart, setup, risk and how you felt. Keep it simple and consistent.</p>
     </div>
 
     <div class="log-grid">
@@ -1551,7 +1551,7 @@
 
           <div class="field full">
             <label for="note">HTF Bias, Note <span class="req">*</span></label>
-            <textarea id="note" class="textarea" maxlength="8000" placeholder="Your HTF bias and trade note — what was the setup? What went well or wrong?" required></textarea>
+            <textarea id="note" class="textarea" maxlength="8000" placeholder="Your HTF bias and trade note   what was the setup? What went well or wrong?" required></textarea>
           </div>
 
           <div class="field full">
@@ -1574,7 +1574,7 @@
           </div>
           <h4>Upload your chart</h4>
           <p>Drag &amp; drop an image here, or click to browse</p>
-          <div class="hint">PNG, JPG — large images are optimized for cloud sync</div>
+          <div class="hint">PNG, JPG   large images are optimized for cloud sync</div>
           <input type="file" id="chartInput" accept="image/*" hidden>
         </div>
         <div class="preview" id="preview">
@@ -1597,10 +1597,10 @@
     </div>
 
     <div class="journal-tools">
-      <div class="count" id="journalCount">0 days · 0 trades</div>
+      <div class="count" id="journalCount">0 days   0 trades</div>
       <div class="search">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input type="text" id="journalSearch" placeholder="Search instrument or emotion…">
+        <input type="text" id="journalSearch" placeholder="Search instrument or emotion ">
       </div>
     </div>
 
@@ -1608,8 +1608,8 @@
       <aside class="j-sidebar" id="journalTree"></aside>
       <div class="j-detail" id="journalDetail">
         <div class="j-empty">
-          <div class="big">📅</div><h3>Select a date</h3>
-          <p>Open a month, then a week, then click a date. That day’s trades will appear here.</p>
+          <div class="big">??</div><h3>Select a date</h3>
+          <p>Open a month, then a week, then click a date. That day s trades will appear here.</p>
         </div>
       </div>
     </div>
@@ -1666,7 +1666,7 @@
               <small>More simulations = more accurate but slower calculation</small>
             </div>
             <button type="button" class="ror-btn" id="rorCalc">Calculate Risk</button>
-            <div class="ror-loading" id="rorLoading">Running simulations…</div>
+            <div class="ror-loading" id="rorLoading">Running simulations </div>
           </div>
         </div>
         <div class="ror-card">
@@ -1674,19 +1674,19 @@
           <div class="ror-big">
             <div class="ror-big-card">
               <span id="rorRiskTitle">Risk of Ruin (30% Drawdown)</span>
-              <b class="red" id="rorRiskResult">—</b>
+              <b class="red" id="rorRiskResult"> </b>
               <small id="rorRiskLabel">Extreme Risk</small>
             </div>
             <div class="ror-big-card">
               <span>Survival Rate</span>
-              <b class="amber" id="rorSurvival">—</b>
+              <b class="amber" id="rorSurvival"> </b>
               <small>&nbsp;</small>
             </div>
           </div>
           <div class="ror-stats">
-            <div><span>Maximum Drawdown</span><b id="rorMaxDD">—</b></div>
-            <div><span>Average Drawdown</span><b id="rorAvgDD">—</b></div>
-            <div><span>Avg. Trades Before Ruin</span><b id="rorAvgTrades">—</b></div>
+            <div><span>Maximum Drawdown</span><b id="rorMaxDD"> </b></div>
+            <div><span>Average Drawdown</span><b id="rorAvgDD"> </b></div>
+            <div><span>Avg. Trades Before Ruin</span><b id="rorAvgTrades"> </b></div>
           </div>
           <div class="ror-interp">
             <h4>Interpretation</h4>
@@ -1758,13 +1758,13 @@
       <div class="panel settings-account">
         <div class="panel-head">
           <h3>Account</h3>
-          <span class="tag sync-tag" id="syncTag">Connecting…</span>
+          <span class="tag sync-tag" id="syncTag">Connecting </span>
         </div>
         <div class="account-row">
           <div class="account-user">
             <img class="account-avatar" id="accountAvatar" alt="Profile photo">
             <div class="account-meta">
-              <b class="account-name" id="accountName">—</b>
+              <b class="account-name" id="accountName"> </b>
               <span class="account-email" id="accountEmail">Not signed in</span>
             </div>
           </div>
@@ -2124,7 +2124,7 @@ window.__tradeflowLoaded = true;
       tag.textContent = "Offline";
       tag.classList.add("offline");
     } else if(pending){
-      tag.textContent = "Saving…";
+      tag.textContent = "Saving ";
       tag.classList.add("pending");
     } else if(fromCache){
       tag.textContent = "Cached";
@@ -2147,7 +2147,7 @@ window.__tradeflowLoaded = true;
     brandName = String(name == null ? "" : name).trim().slice(0,28) || DEFAULT_BRAND;
     setBrandMarkup($("brandName"));
     setBrandMarkup($("authBrandName"));
-    document.title = brandName + " — Trading Journal";
+    document.title = brandName + "   Trading Journal";
     var appTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
     if(appTitle) appTitle.setAttribute("content", brandName);
     try { localStorage.setItem(BRAND_KEY, brandName); } catch(e){}
@@ -2174,7 +2174,7 @@ window.__tradeflowLoaded = true;
         }
       }
     } else {
-      if(nameEl) nameEl.textContent = "—";
+      if(nameEl) nameEl.textContent = " ";
       if(emailEl) emailEl.textContent = "Not signed in";
       if(avatar){ avatar.removeAttribute("src"); avatar.style.display = "none"; }
       var tag = $("syncTag");
@@ -2273,7 +2273,7 @@ window.__tradeflowLoaded = true;
     if(trades.length && !confirm("Import " + list.length + " trade" + (list.length === 1 ? "" : "s") + "? Existing trades with the same IDs will be updated.")) return;
 
     if(btn) btn.disabled = true;
-    showToast("Importing " + list.length + " trade" + (list.length === 1 ? "" : "s") + "…");
+    showToast("Importing " + list.length + " trade" + (list.length === 1 ? "" : "s") + " ");
     try {
       var count = await importTradesToCloud(list, currentUser.uid);
       showToast(count + " trade" + (count === 1 ? "" : "s") + " imported");
@@ -2339,8 +2339,8 @@ window.__tradeflowLoaded = true;
   }
   function friendlyAuthError(err){
     var code = err && err.code ? String(err.code) : "";
-    if(code.indexOf("unauthorized-domain") !== -1) return "This domain is not authorized in Firebase. Add it under Authentication → Settings → Authorized domains.";
-    if(code.indexOf("operation-not-allowed") !== -1) return "Google sign-in is not enabled. Enable it in Firebase Console → Authentication → Sign-in method.";
+    if(code.indexOf("unauthorized-domain") !== -1) return "This domain is not authorized in Firebase. Add it under Authentication ? Settings ? Authorized domains.";
+    if(code.indexOf("operation-not-allowed") !== -1) return "Google sign-in is not enabled. Enable it in Firebase Console ? Authentication ? Sign-in method.";
     if(code.indexOf("configuration-not-found") !== -1) return "Firebase Authentication is not configured for this project.";
     if(code.indexOf("invalid-api-key") !== -1) return "The Firebase API key is invalid. Check your Firebase configuration.";
     if(code.indexOf("network-request-failed") !== -1) return "Network error. Check your internet connection and try again.";
@@ -2352,7 +2352,7 @@ window.__tradeflowLoaded = true;
     if(!btn) return;
     btn.disabled = busy;
     var label = btn.querySelector(".google-label");
-    if(label) label.textContent = busy ? "Connecting…" : "Continue with Google";
+    if(label) label.textContent = busy ? "Connecting " : "Continue with Google";
   }
   function handleGoogleSignIn(){
     authClearError();
@@ -2406,7 +2406,7 @@ window.__tradeflowLoaded = true;
     legacyMigrationStarted = true;
     legacy = legacy.filter(function(t){ return t && typeof t === "object"; });
     async function importAll(){
-      showToast("Importing local trades…");
+      showToast("Importing local trades ");
       var count = await saveTradesInChunks(legacy, uid);
       try { localStorage.setItem(MIGRATED_KEY, uid); } catch(e){}
       showToast(count + " local trade" + (count === 1 ? "" : "s") + " synced to your account");
@@ -2462,7 +2462,7 @@ window.__tradeflowLoaded = true;
     } else {
       stopTradesSync();
       trades = [];
-      /* preview: no lock */
+      document.documentElement.classList.add("auth-locked");
       authSetLoading(false);
       setGoogleBusy(false);
       renderSettings();
@@ -2748,16 +2748,16 @@ window.__tradeflowLoaded = true;
   /* ---------------- 3-loss streak warning ---------------- */
   var LOSS_STREAK_LIMIT = 3;
   var WARN_QUOTES = [
-    "Bro, you lost too much — stop for today.",
+    "Bro, you lost too much   stop for today.",
     "Are you out of your mind, dude? Close the charts.",
     "Three losses in a row. The market doesn't owe you a comeback.",
     "This is revenge trading. Walk away before it gets worse.",
     "You're tilted, not unlucky. Stop for today.",
-    "Protect your capital — the next trade can wait until tomorrow.",
+    "Protect your capital   the next trade can wait until tomorrow.",
     "This is how accounts blow up. Log off now.",
     "You already lost three. Don't donate a fourth.",
     "Your edge is gone for today. Come back tomorrow with a clear head.",
-    "Enough. No more trades today — go review your journal.",
+    "Enough. No more trades today   go review your journal.",
     "Stop clicking buy. Your POV is compromised right now.",
     "Discipline today, profits tomorrow. Step away."
   ];
@@ -2800,7 +2800,7 @@ window.__tradeflowLoaded = true;
     renderStreakWarning();
 
     /* Animate on the first render of a dashboard visit. Later re-renders
-       (auth callback, Firestore snapshots) only update the number — they must
+       (auth callback, Firestore snapshots) only update the number   they must
        not replay the count-up. If an animation is still running, retarget it. */
     function put(el, to, fmt, dur){
       if(!el) return;
@@ -2819,11 +2819,11 @@ window.__tradeflowLoaded = true;
 
     put($("statTrades"), s.total, intFmt, 800);
     put($("statWinRate"), Math.round(s.winRate), function(v){ return Math.round(v) + "%"; }, 900);
-    $("statWinNote").textContent = s.total ? (s.wins + " wins · " + s.losses + " losses") : "No trades yet";
+    $("statWinNote").textContent = s.total ? (s.wins + " wins   " + s.losses + " losses") : "No trades yet";
     put($("statLosses"), s.losses, intFmt, 800);
     put($("statWins"), s.wins, intFmt, 800);
     if(s.profitFactor === Infinity){
-      $("statPF").textContent = "∞";
+      $("statPF").textContent = "8";
     } else {
       put($("statPF"), s.profitFactor, function(v){ return v.toFixed(2); }, 900);
     }
@@ -2847,13 +2847,13 @@ window.__tradeflowLoaded = true;
     var box = $("recentList");
     var recent = trades.slice().sort(function(a,b){ return (b.ts||0) - (a.ts||0); }).slice(0,3);
     if(!recent.length){
-      box.innerHTML = '<div class="empty"><div class="big">📈</div><p>No trades yet. Head to <b>Log Trade</b> to add your first one.</p></div>';
+      box.innerHTML = '<div class="empty"><div class="big">??</div><p>No trades yet. Head to <b>Log Trade</b> to add your first one.</p></div>';
       return;
     }
     box.innerHTML = recent.map(function(t){
       return '<div class="rt" data-id="' + esc(t.id) + '" data-date="' + esc(t.date) + '" title="Open in journal">' +
         '<div class="badge ' + t.type + '">' + (t.type === "buy" ? "BUY" : "SELL") + '</div>' +
-        '<div class="info"><b>' + esc(t.instrument) + '</b><small>' + esc(t.emotion) + ' · ' + esc(t.date) + ' · R:R ' + esc(t.rr || "—") + '</small></div>' +
+        '<div class="info"><b>' + esc(t.instrument) + '</b><small>' + esc(t.emotion) + '   ' + esc(t.date) + '   R:R ' + esc(t.rr || " ") + '</small></div>' +
         '<div class="pnl ' + (t.pnl > 0 ? "pos" : (t.pnl < 0 ? "neg" : "")) + '">' + money(t.pnl) + '</div>' +
       '</div>';
     }).join("");
@@ -2873,7 +2873,7 @@ window.__tradeflowLoaded = true;
     entries.sort(function(a,b){ return b.count - a.count; });
 
     if(!entries.length){
-      box.innerHTML = '<div class="empty"><div class="big">🧠</div><p>Your emotional patterns will show up here once you log trades.</p></div>';
+      box.innerHTML = '<div class="empty"><div class="big">??</div><p>Your emotional patterns will show up here once you log trades.</p></div>';
       return;
     }
 
@@ -2939,10 +2939,10 @@ window.__tradeflowLoaded = true;
         content = '<span class="cal-day">' + d + '</span>' +
           '<span class="cal-pnl">' + (compact ? compactMoney(info.pnl) : signedMoney(info.pnl)) + '</span>' +
           '<span class="cal-count">' + info.count + (compact ? 'T' : ' ' + (info.count === 1 ? 'trade' : 'trades')) + '</span>' +
-          '<span class="cal-breakdown">' + bits.join('<span class="dot">·</span>') + '</span>';
+          '<span class="cal-breakdown">' + bits.join('<span class="dot"> </span>') + '</span>';
       } else {
         cls += " empty-day";
-        content = '<span class="cal-day">' + d + '</span><span class="cal-none">—</span>';
+        content = '<span class="cal-day">' + d + '</span><span class="cal-none"> </span>';
       }
 
       if(dateStr === today) cls += " today";
@@ -3075,13 +3075,13 @@ window.__tradeflowLoaded = true;
     trades.forEach(function(t){ if(t.date) allDates[t.date] = true; });
     var dayCount = Object.keys(allDates).length;
     $("journalCount").innerHTML = "<b>" + dayCount + "</b> " + (dayCount === 1 ? "day" : "days") +
-      " · <b>" + trades.length + "</b> " + (trades.length === 1 ? "trade" : "trades");
+      "   <b>" + trades.length + "</b> " + (trades.length === 1 ? "trade" : "trades");
 
     var tree = buildJournalTree(source);
 
     if(!tree.length){
       sidebar.innerHTML = "";
-      detail.innerHTML = '<div class="j-empty"><div class="big">🗂️</div><h3>' +
+      detail.innerHTML = '<div class="j-empty"><div class="big">???</div><h3>' +
         (term ? "No matches" : "Your journal is empty") + '</h3><p>' +
         (term ? "Try a different instrument or emotion." : "Log your first trade to get started.") + '</p></div>';
       return;
@@ -3138,8 +3138,8 @@ window.__tradeflowLoaded = true;
     sidebar.innerHTML = sideHtml;
 
     if(!selected){
-      detail.innerHTML = '<div class="j-empty"><div class="big">📅</div><h3>Select a date</h3>' +
-        '<p>Open a month, then a week, then click a date. That day’s trades will appear here.</p></div>';
+      detail.innerHTML = '<div class="j-empty"><div class="big">??</div><h3>Select a date</h3>' +
+        '<p>Open a month, then a week, then click a date. That day s trades will appear here.</p></div>';
     } else {
       var dayTrades = selected.trades.slice().sort(function(a,b){ return (b.ts||0) - (a.ts||0); });
       var dp = selected.date.split("-");
@@ -3453,7 +3453,7 @@ window.__tradeflowLoaded = true;
     $("rorSurvival").textContent = survivalPct.toFixed(2) + "%";
     $("rorMaxDD").textContent = (maxDD * 100).toFixed(2) + "%";
     $("rorAvgDD").textContent = avgDDpct.toFixed(2) + "%";
-    $("rorAvgTrades").textContent = tbCount ? Math.round(tbSum / tbCount).toLocaleString("en-US") : "—";
+    $("rorAvgTrades").textContent = tbCount ? Math.round(tbSum / tbCount).toLocaleString("en-US") : " ";
 
     var label = rorPct < 5 ? "Low Risk" : rorPct < 15 ? "Moderate Risk" : rorPct < 30 ? "High Risk" : rorPct < 50 ? "Very High Risk" : "Extreme Risk";
     $("rorRiskLabel").textContent = label;
@@ -3574,7 +3574,6 @@ window.__tradeflowLoaded = true;
   applyHash();
 })();
 </script>
-<script>
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-</script></body>
+</body>
 </html>
+
